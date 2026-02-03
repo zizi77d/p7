@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#14001c,#0b0b0f);
+  transition:background 3s ease;
+  overflow:hidden;
+  color:white;
+}
+
+/* HEARTBEAT */
+.heartbeat{animation:beat 1.4s infinite}
+@keyframes beat{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.08)}
+  60%{transform:scale(1)}
+}
+
+/* BACKGROUND LAYERS */
+.hearts,.sparkles,.fireworks,.message{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.fireworks{z-index:99}
+
+/* HEART FLOAT */
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(110vh);opacity:0}
+  30%{opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* SPARKLE */
+.sparkle{
+  position:absolute;
+  font-size:14px;
+  opacity:.35;
+  animation:sparkleFloat 10s linear infinite;
+}
+@keyframes sparkleFloat{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(-20vh)}
+}
+
+/* MESSAGE */
+.love-message{
+  position:absolute;
+  top:8%;
+  width:100%;
+  text-align:center;
+  font-size:24px;
+  line-height:1.6;
+  opacity:0;
+  animation:fadeUp 2.5s ease forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:.85;transform:translateY(0)}
+}
+
+/* FIREWORK */
+.fire{
+  position:absolute;
+  font-size:18px;
+  animation:boom 1.4s ease-out forwards;
+}
+@keyframes boom{
+  to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+
+/* CONTENT */
+.container{
+  position:relative;
+  z-index:10;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.slide{display:none;flex-direction:column;align-items:center}
+.slide.active{display:flex}
+
+.cat{
+  width:260px;
+  border-radius:16px;
+  margin-bottom:24px;
+}
+.text{
+  font-size:20px;
+  line-height:1.6;
+  max-width:420px;
+}
+
+.buttons{margin-top:24px;display:flex;gap:20px}
+button{
+  padding:14px 36px;
+  border:none;
+  border-radius:18px;
+  background:#ff5f8f;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+.no{background:#777}
+
+.tap{
+  position:fixed;
+  bottom:16px;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+  z-index:10;
+}
+
+.signature{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  font-size:11px;
+  opacity:.6;
+  z-index:10;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:1000;
+  padding:10px 14px;
+  border-radius:50%;
+  border:none;
+  background:#ff5f8f;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="one-call-away.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn">🔊</button>
+
+<div class="hearts"></div>
+<div class="sparkles"></div>
+<div class="message"></div>
+<div class="fireworks"></div>
+
+<div class="container">
+
+  <div class="slide active">
+    <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+    <div class="text">hey baby…<br>you came at the right time.</div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <div class="text">i like you,<br>just being yourself.</div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+    <div class="text">so always love yourself first.</div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif">
+    <div class="text heartbeat">
+      baby…<br>will you be my valentine?
+    </div>
+    <div class="buttons">
+      <button id="yesBtn">YES 💗</button>
+      <button class="no" id="noBtn">NO</button>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif">
+    <div class="text">
+      YAY HAPPY VALENTINE 💗<br>
+      always be ma side pwease 🥺
+    </div>
+  </div>
+
+</div>
+
+<div class="tap">tap anywhere 💗</div>
+<div class="signature">made with 💗 by Zia</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+let idx=0;
+const music=document.getElementById('music');
+const musicBtn=document.getElementById('musicBtn');
+
+/* MUSIC TOGGLE */
+musicBtn.onclick=e=>{
+  e.stopPropagation();
+  if(music.paused){
+    music.volume=.6;
+    music.play();
+    musicBtn.textContent="🔊";
+  }else{
+    music.pause();
+    musicBtn.textContent="🔇";
+  }
+};
+
+/* SLIDE CLICK */
+document.addEventListener('click',()=>{
+  if(music.paused){
+    music.volume=.6;
+    music.play();
+  }
+  if(idx < slides.length-2){
+    slides[idx].classList.remove('active');
+    idx++;
+    slides[idx].classList.add('active');
+  }
+});
+
+/* NO */
+noBtn.onclick=e=>{
+  e.stopPropagation();
+  e.target.style.transform=
+    `translate(${Math.random()*140-70}px,${Math.random()*100-50}px)`;
+};
+
+/* YES */
+yesBtn.onclick=e=>{
+  e.stopPropagation();
+
+  slides[idx].classList.remove('active');
+  idx++;
+  slides[idx].classList.add('active');
+
+  document.body.style.background=
+    "linear-gradient(180deg,#ff5fa2,#ff9ccf)";
+
+  document.querySelector('.message').innerHTML=
+    `<div class="love-message">
+      No matter how far you are,<br>
+      I’m always one call away for you 💗
+    </div>`;
+
+  fireworks();
+};
+
+/* FIREWORKS */
+function fireworks(){
+  const fw=document.querySelector('.fireworks');
+  for(let i=0;i<180;i++){
+    const f=document.createElement('div');
+    f.className='fire';
+    f.textContent='💗';
+    f.style.left=Math.random()*100+'%';
+    f.style.top=Math.random()*100+'%';
+
+    const a=Math.random()*Math.PI*2;
+    const r=200+Math.random()*300;
+    f.style.setProperty('--x',Math.cos(a)*r+'px');
+    f.style.setProperty('--y',Math.sin(a)*r+'px');
+
+    fw.appendChild(f);
+    setTimeout(()=>f.remove(),1400);
+  }
+}
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='💗';
+  h.style.left=Math.random()*100+'%';
+  document.querySelector('.hearts').appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},350);
+
+/* SPARKLES */
+setInterval(()=>{
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.textContent='love';
+  s.style.left=Math.random()*100+'%';
+  document.querySelector('.sparkles').appendChild(s);
+  setTimeout(()=>s.remove(),12000);
+},600);
+</script>
+
+</body>
+</html>
